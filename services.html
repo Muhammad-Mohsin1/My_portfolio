@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services | Muhammad Mohsin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0a192f;
+      --bg2:#112240;
+      --accent:#64ffda;
+      --text:#ccd6f6;
+      --muted:#8892b0;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(270deg,var(--bg1),var(--bg2),var(--bg1));
+      background-size:600% 600%;
+      animation:bgMove 18s ease infinite;
+      color:var(--text);overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+
+    /* ===== Header ===== */
+    header{
+      position:fixed;top:0;width:100%;z-index:1000;
+      background:rgba(10,25,47,.85);backdrop-filter:blur(10px);
+      box-shadow:0 2px 18px rgba(0,0,0,.45);
+    }
+    nav{display:flex;justify-content:space-between;align-items:center;padding:14px 10%}
+    .logo{font-weight:700;font-size:1.6rem;color:var(--accent);text-shadow:0 0 18px var(--accent)}
+    nav ul{list-style:none;display:flex;gap:26px}
+    nav a{color:var(--text);font-weight:500;position:relative;transition:.25s}
+    nav a::after{content:"";position:absolute;bottom:-6px;left:0;width:0;height:2px;background:var(--accent);transition:.25s}
+    nav a:hover,nav a.active{color:var(--accent)}
+    nav a:hover::after,nav a.active::after{width:100%}
+
+    /* ===== Page ===== */
+    .page{padding:140px 10% 90px;min-height:100vh}
+
+    .page-title{
+      font-size:3rem;font-weight:700;text-align:center;margin-bottom:12px;
+      background:linear-gradient(90deg,#fff,var(--accent));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      text-shadow:0 0 25px rgba(100,255,218,.35);
+      animation:fadeUp .9s ease both, glowPulse 2.8s ease-in-out infinite;
+    }
+    .title-underline{
+      width:100px;height:3px;margin:12px auto 45px;background:var(--accent);
+      filter:drop-shadow(0 0 8px var(--accent));border-radius:999px;
+    }
+
+    /* ===== Services Grid ===== */
+    .services-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;margin-top:40px;
+    }
+    .service-card{
+      background:#112240;padding:28px;border-radius:14px;
+      border:1px solid rgba(100,255,218,.25);
+      box-shadow:0 6px 20px rgba(0,0,0,.45), inset 0 0 12px rgba(100,255,218,.08);
+      text-align:center;opacity:0;transform:translateY(25px);
+      transition:all .7s ease;
+      position:relative;overflow:hidden;
+    }
+    .service-card.show{opacity:1;transform:none}
+    .service-card:hover{
+      transform:translateY(-10px) scale(1.03);
+      border-color:var(--accent);
+      box-shadow:0 10px 28px rgba(0,0,0,.6),0 0 22px rgba(100,255,218,.4);
+    }
+    .service-icon{
+      font-size:2.2rem;margin-bottom:14px;color:var(--accent);
+      text-shadow:0 0 12px var(--accent);
+      display:inline-block;
+      animation:float 5s ease-in-out infinite;
+    }
+    .service-card h3{margin-bottom:10px;color:var(--accent)}
+    .service-card p{font-size:.95rem;color:var(--muted);line-height:1.5}
+
+    footer{text-align:center;padding:22px;background:var(--bg1);border-top:1px solid #112240;color:var(--muted)}
+
+    /* Animations */
+    @keyframes bgMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    @keyframes glowPulse{0%{text-shadow:0 0 14px rgba(100,255,218,.35)}50%{text-shadow:0 0 34px rgba(100,255,218,.8)}100%{text-shadow:0 0 14px rgba(100,255,218,.35)}}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">My Portfolio</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="hire.html">Hire Me</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">My Services</h1>
+    <div class="title-underline"></div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Front-End Web Development</h3>
+        <p>Professional websites built using HTML, CSS, and JavaScript — with responsive, mobile-first design principles to deliver user-friendly interfaces.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>UI/UX Design</h3>
+        <p>Crafting clean and modern user interfaces with a focus on user experience, accessibility, and attractive interactive design elements.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🗄️</div>
+        <h3>Database Integration</h3>
+        <p>Knowledge of database concepts and integration to ensure that applications are not only beautiful but also efficient and data-driven.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🤝</div>
+        <h3>Collaboration & Teamwork</h3>
+        <p>Experience working in collaborative projects , ensuring smooth teamwork, version control, and efficient project delivery.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2025 Muhammad Mohsin. All Rights Reserved.</footer>
+
+  <script>
+    // Reveal on scroll
+    const observer = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('show');
+      });
+    },{threshold:.2});
+    document.querySelectorAll('.service-card').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
